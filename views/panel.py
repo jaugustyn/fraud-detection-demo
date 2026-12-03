@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src.app_data import load_meta, load_scored, readable, show_thresholds
+from src.app_data import SECTION_SPACE, load_meta, load_scored, readable, show_thresholds
 from src.config import DEFAULT_THRESHOLDS, RISK_STEPS, VERIFY_COST
 from src.evaluation import BLOCK, DECISION_LABELS, PASS, VERIFY, Outcome, decide, evaluate
 from src.formatting import BLUE, GRAY, INK, ORANGE, fmt_date, fmt_int, fmt_pct, fmt_pln, fmt_step
@@ -67,6 +67,7 @@ for column, (label, value, delta, note) in zip(st.columns(4), tiles):
         st.metric(label, value, delta=delta, delta_color="inverse")
         st.caption(note)
 
+st.space(SECTION_SPACE)
 st.subheader("Z czego składa się koszt na 1000 transakcji")
 st.caption("Średnio na każde 1000 płatności: straty z oszustw, które przeszły, plus koszt zablokowanych uczciwych "
            "transakcji i weryfikacji.")
@@ -96,6 +97,7 @@ labels = alt.Chart(totals).mark_text(align="left", dx=6, fontSize=16, fontWeight
     x="Koszt:Q", y=rows, text="Etykieta:N")
 st.altair_chart(readable((bars + labels).properties(height=190)), width="stretch")
 
+st.space(SECTION_SPACE)
 st.subheader("Co dzieje się z transakcjami")
 order = [PASS, VERIFY, BLOCK]
 table = pd.DataFrame({

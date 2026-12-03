@@ -4,7 +4,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.app_data import load_scored, readable
+from src.app_data import SECTION_SPACE, load_scored, readable
 from src.evaluation import MODELS, alarm_curve, compare_at_rules_false_alarms, comparison_table
 from src.formatting import BLUE, INK, ORANGE, fmt_int, fmt_pct
 from src.rules import RULE_LABELS
@@ -26,9 +26,11 @@ st.markdown(
 )
 table = comparison_table(comparison)
 st.dataframe(table, hide_index=True, width="content", column_config={c: right_aligned for c in table.columns[1:]})
-st.caption("Trafne alarmy: jaka część zablokowanych transakcji to oszustwa. Koszt jak w „Progach i kosztach”, ale bez weryfikacji.")
+st.caption("Trafne alarmy: jaka część zablokowanych transakcji to oszustwa. "
+           "Koszt jak w „Progach i kosztach”, ale bez weryfikacji.")
 st.caption(f"Proste reguły: {rules}.")
 
+st.space(SECTION_SPACE)
 st.subheader("Wykryte oszustwa a fałszywe blokady")
 curves = pd.concat([alarm_curve(y, df[col].to_numpy()).assign(Metoda=label)
                     for label, col in MODELS.items()])

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src.app_data import load_scored, show_assessment, show_explanation, show_thresholds
+from src.app_data import SECTION_SPACE, load_scored, show_assessment, show_explanation, show_thresholds
 from src.evaluation import BLOCK, DECISION_LABELS, PASS, decide
 from src.features import CATEGORY_LABELS
 from src.formatting import fmt_pln
@@ -59,6 +59,7 @@ st.caption(f"{VIEW_NOTES[view]} „Oszustwo wg danych” to prawdziwa etykieta, 
 
 # Without a selection the first (riskiest) row is explained, so the screen is never empty.
 row = day_df.iloc[event.selection.rows[0] if event.selection.rows else 0]
+st.space(SECTION_SPACE)
 st.subheader("Wyjaśnienie decyzji")
 st.markdown(f"Wybrana transakcja: **{row['ts']:%H:%M} · {CATEGORY_LABELS[row['category']]} · "
             f"{fmt_pln(row['amount'])}**")

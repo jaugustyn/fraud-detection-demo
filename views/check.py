@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from src.app_data import load_meta, score_transaction, show_assessment, show_explanation
+from src.app_data import SECTION_SPACE, load_meta, score_transaction, show_assessment, show_explanation
 from src.config import CHECK_EXAMPLES
 from src.features import CATEGORY_LABELS, MAX_HOURS_SINCE_PREV, transaction_input
 from src.formatting import fmt_int
@@ -56,4 +56,5 @@ with col_result.container(border=True, height="stretch"):
     show_assessment(score_transaction(transaction), settings)
     st.caption("Progi zmienisz na ekranie „Progi i koszty”.")
 
+st.space(SECTION_SPACE)
 show_explanation(transaction)

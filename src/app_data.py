@@ -16,6 +16,7 @@ from src.formatting import BLUE, DECISION_COLORS, GRID, INK, ORANGE, fmt_hours, 
 
 DECISION_ICONS = {PASS: ":material/check_circle:", VERIFY: ":material/sms:", BLOCK: ":material/block:"}
 DECISION_BADGES = {PASS: "green", VERIFY: "yellow", BLOCK: "red"}  # Streamlit badge colors of the three zones
+SECTION_SPACE = 24  # px of extra space above each page section
 
 
 @dataclass(frozen=True)
