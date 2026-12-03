@@ -46,6 +46,7 @@ usunąć folder `artifacts/` – przy następnym starcie modele nauczą się sam
 
 ```
 app.py        nawigacja i progi wspólne dla ekranów
+assets/       logo w panelu bocznym
 views/        cztery ekrany aplikacji
 train.py      uczenie modeli (artifacts/)
 report.py     tabele i wykresy wyników (results/)

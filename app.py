@@ -6,9 +6,11 @@ Run: uv run python -m streamlit run app.py
 import streamlit as st
 
 from src.app_data import Settings
-from src.config import DEFAULT_THRESHOLDS, SCORED_PATH
+from src.config import DEFAULT_THRESHOLDS, ROOT, SCORED_PATH
 
 st.set_page_config(page_title="Strażnik Płatności", page_icon=":material/shield:", layout="wide")
+# The icon alone is shown when the sidebar is collapsed.
+st.logo(str(ROOT / "assets" / "logo.svg"), size="large", icon_image=str(ROOT / "assets" / "logo_icon.svg"))
 
 if not SCORED_PATH.exists():
     st.error("Brak wytrenowanych modeli. Najpierw uruchom: `uv run python train.py`")
