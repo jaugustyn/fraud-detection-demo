@@ -10,29 +10,25 @@ Ekrany: Progi i koszty, Porównanie metod, Transakcje, Sprawdź transakcję. Jak
 
 ## Uruchomienie
 
-Najpierw pobierz z Kaggle zbiór [Credit Card Transactions Fraud Detection Dataset](https://www.kaggle.com/datasets/kartik2112/fraud-detection)
-(wymaga konta) i wrzuć pliki `fraudTrain.csv` oraz `fraudTest.csv` do folderu `data/`.
-
-**Docker:**
-
-```bash
-docker compose up --build
-```
-
-Pierwszy start uczy modele (ok. 1 minuty) i zapisuje je w `artifacts/`, potem aplikacja działa pod adresem
-http://localhost:8501. Aby nauczyć modele od nowa (np. po aktualizacji kodu), usuń folder `artifacts/`.
+Wytrenowane modele są w repozytorium (`artifacts/`), więc aplikacja działa od razu, bez pobierania danych.
 
 **Lokalnie** (Python 3.12 i [uv](https://docs.astral.sh/uv/)):
 
 ```bash
 uv sync
-uv run python train.py                 # uczy modele, zapisuje je do artifacts/
-uv run python -m streamlit run app.py  # aplikacja
-uv run python report.py                # opcjonalnie: odświeża results/
+uv run python -m streamlit run app.py
 ```
 
 Windows ze Smart App Control: ustaw `UV_PYTHON_PREFERENCE=only-system`, żeby uv użył Pythona z python.org
 zamiast pobierać własny (system blokuje jego niepodpisane pliki).
+
+**Docker:** `docker compose up --build`, aplikacja działa pod adresem http://localhost:8501.
+
+**Uczenie od nowa** (np. po zmianie cech): pobierz z Kaggle zbiór
+[Credit Card Transactions Fraud Detection Dataset](https://www.kaggle.com/datasets/kartik2112/fraud-detection)
+(wymaga konta), wrzuć pliki `fraudTrain.csv` i `fraudTest.csv` do folderu `data/` i uruchom
+`uv run python train.py` (ok. 1 minuty). `uv run python report.py` odświeża potem `results/`. W Dockerze wystarczy
+usunąć folder `artifacts/` – przy następnym starcie modele nauczą się same.
 
 ## Jak to działa
 
@@ -55,4 +51,5 @@ train.py      uczenie modeli (artifacts/)
 report.py     tabele i wykresy wyników (results/)
 src/          konfiguracja, cechy, reguły, ocena metod i kosztów, pomocnicze funkcje aplikacji
 docs/         tutorial ze zrzutami ekranu
+packages.txt  biblioteka systemowa dla XGBoost w Streamlit Community Cloud
 ```

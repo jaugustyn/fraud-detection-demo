@@ -2,6 +2,5 @@
 __pycache__/
 *.py[oc]
 
-# Kaggle data (download manually, see README) and trained models (made by train.py)
+# Kaggle data (download manually, see README). Trained models in artifacts/ are committed, so the app runs without it.
 data/
-artifacts/

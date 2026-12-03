@@ -1,0 +1,21 @@
+{
+  "train": {
+    "rows": 1296675,
+    "fraud": 7506,
+    "from": "2019-01-01",
+    "to": "2020-06-21",
+    "max_fraud_amount": 5400.54
+  },
+  "test": {
+    "rows": 555719,
+    "fraud": 2145,
+    "from": "2020-06-21",
+    "to": "2020-12-31",
+    "max_fraud_amount": 5184.21
+  },
+  "average_precision": {
+    "score_xgb": 0.9349966155466569,
+    "score_xgb_sensitive": 0.9591773736073637,
+    "score_lr": 0.5474166142274847
+  }
+}
