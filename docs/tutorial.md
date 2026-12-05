@@ -42,7 +42,8 @@ systemu i z prostymi regułami:
 | Proste reguły | 1 486 zł: oszustwa 764 zł + blokady 722 zł |
 | Strażnik Płatności | 415 zł: oszustwa 371 zł + blokady 36 zł + weryfikacje 8 zł |
 
-Reguły zamieniają część oszustw na zablokowane uczciwe transakcje, a model ogranicza jedno i drugie. Koszty
+Reguły zatrzymują część oszustw, ale prawie połowę ich kosztu stanowią zablokowane uczciwe transakcje.
+Model ogranicza jedno i drugie. Koszty
 liczymy według naszych założeń (nie danych rynkowych): oszustwo, które przeszło, kosztuje tyle, ile jego kwota,
 zablokowana uczciwa transakcja 100 zł, a weryfikacja 5 zł i zatrzymuje 90% oszustw. Tabela „Co dzieje się
 z transakcjami” pokazuje, ile oszustw i uczciwych transakcji dostaje każdą z trzech decyzji.
@@ -85,15 +86,16 @@ oszustw w danych testowych (40 na 2 788 transakcji). Przełącznik **Pokaż** ma
 Pod tabelą od razu widać ryzyko, decyzję i wyjaśnienie pierwszej transakcji. Zaznacz inny wiersz, aby zobaczyć
 jego wyjaśnienie. Pomarańczowe słupki podnoszą ryzyko, niebieskie je obniżają, w porównaniu z przeciętną transakcją
 (ryzyko 0,2%). Pionowa linia oznacza brak wpływu. Kolumna **Oszustwo wg danych** to
-prawdziwa etykieta ze zbioru testowego. W banku nikt by jej nie znał, tutaj pozwala sprawdzić, czy model trafia.
+prawdziwa etykieta ze zbioru testowego. W chwili płatności nikt jej nie zna, tutaj pozwala sprawdzić, czy model trafia.
 
 **Spróbuj:**
 
 1. Przy „Wstrzymanych” pierwsza transakcja to 22:00, zakupy spożywcze, 1 250 zł, ryzyko 100% i blokada.
    Najmocniej podniosły ryzyko kwota, kategoria sklepu i wydatki karty w ostatnich 24 h (7 308 zł).
 2. Przełącz na „Pomyłki modelu”. Tego dnia model przepuścił dwa oszustwa, oba z ryzykiem ok. 4%: 32 zł
-   w sklepie o 15:45 i 423 zł w restauracji o 5:34. W obu ryzyko obniżyły kwota i godzina, bo żadna
-   z tych transakcji nie była nocna. Fałszywych blokad tego dnia nie ma. Żaden model nie łapie wszystkiego.
+   w sklepie o 15:45 i 423 zł w restauracji o 5:34. W obu ryzyko najmocniej obniżyła kwota. Godzina 5:34
+   prawie nie wpłynęła na ocenę: w danych uczących oszustwa zdarzają się głównie między 22:00 a 3:59, a od 4:00
+   tak rzadko jak w dzień. Fałszywych blokad tego dnia nie ma. Żaden model nie łapie wszystkiego.
 3. Na ekranie „Progi i koszty” ustaw próg weryfikacji na 2% i wróć tutaj. Oba oszustwa trafiają teraz do weryfikacji,
    więc lista pomyłek jest pusta. W całych danych wykrywamy wtedy 96,7% oszustw zamiast 93,2%, ale zbędnych
    weryfikacji jest 2 388 zamiast 747. Znów kompromis.
@@ -117,8 +119,7 @@ wybrany jest pierwszy:
 | Zakupy online w nocy | to samo, ale o 23:00 | 62,5% | Blokada |
 
 **Spróbuj:** wybierz „Zakupy online w nocy” i zmień wydatki w 24 h na 800 zł. Ryzyko spada do 1,6%
-i transakcja przechodzi. Model najmocniej reaguje na serię wydatków w krótkim czasie i na porę nocną, a nie
-na samą wysoką kwotę. Tak wyglądają oszustwa w tych danych.
+i transakcja przechodzi. Sama wysoka kwota nie wystarcza: model ocenia ją razem z historią karty i porą dnia.
 
 **Ograniczenie modelu:** kwota w formularzu może wynosić najwyżej 5 401 zł, bo tyle ma największe oszustwo
 w danych uczących. Powyżej tej kwoty w danych są tylko uczciwe transakcje, więc model nie uznaje bardzo dużych
@@ -138,4 +139,4 @@ sytuacje, które widział w danych.
 | Proste reguły | Trzy reguły napisane ręcznie (np. kwota powyżej 3 000 zł), punkt odniesienia dla modeli |
 | XGBoost | Model uczenia maszynowego zbudowany z wielu drzew decyzyjnych, używany w aplikacji |
 | Regresja logistyczna | Prostszy model uczenia maszynowego, do porównania |
-| SHAP | Metoda, która pokazuje, ile każda cecha transakcji dodała lub odjęła od oceny ryzyka |
+| SHAP | Metoda, która pokazuje, ile każda cecha transakcji dodała lub odjęła od oceny ryzyka w porównaniu z przeciętną transakcją |
