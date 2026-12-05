@@ -56,12 +56,13 @@ def score_transaction(row: pd.Series) -> float:
     return float(load_booster().predict(_model_input(row))[0])
 
 
-def explain(row: pd.Series) -> pd.DataFrame:
-    """SHAP contributions of the XGBoost model for one transaction, grouped into business features.
+def explain(row: pd.Series) -> tuple[pd.DataFrame, float]:
+    """SHAP contributions of the XGBoost model for one transaction, grouped into business features,
+    and the risk of an average transaction, from which the contributions are measured.
 
     XGBoost computes exact SHAP values itself (pred_contribs), so no extra library is needed.
     """
-    contributions = load_booster().predict(_model_input(row), pred_contribs=True)[0][:-1]  # last one is the bias
+    *contributions, bias = load_booster().predict(_model_input(row), pred_contribs=True)[0]
     grouped = pd.Series(contributions, index=BASE_FEATURES).groupby(FEATURE_LABELS).sum()
     values = {
         "Kwota": fmt_pln(row["amount"]),
@@ -76,7 +77,8 @@ def explain(row: pd.Series) -> pd.DataFrame:
         "Wartość": [values[label] for label in grouped.index],
         "Wpływ": grouped.to_numpy(),
     })
-    return result.sort_values("Wpływ", key=abs, ascending=False, ignore_index=True)
+    average_risk = float(1 / (1 + np.exp(-bias)))  # the bias is in log-odds
+    return result.sort_values("Wpływ", key=abs, ascending=False, ignore_index=True), average_risk
 
 
 def readable(chart: alt.TopLevelMixin) -> alt.TopLevelMixin:
@@ -132,17 +134,20 @@ def _risk_meter(risk: float, decision: int, settings: Settings) -> None:
 def show_explanation(row: pd.Series) -> None:
     """Chart of what raised and lowered the risk of one transaction."""
     st.markdown("**Co wpłynęło na ocenę ryzyka**")
-    reasons = explain(row)
+    reasons, average_risk = explain(row)
     reasons["Etykieta"] = reasons["Cecha"] + ": " + reasons["Wartość"]
     reasons["Kierunek"] = np.where(reasons["Wpływ"] > 0, "Podnosi ryzyko", "Obniża ryzyko")
-    chart = alt.Chart(reasons).mark_bar(size=20, cornerRadius=4).encode(
-        x=alt.X("Wpływ:Q", title="← obniża ryzyko · podnosi ryzyko →", axis=alt.Axis(labels=False, ticks=False)),
+    x = alt.X("Wpływ:Q", title="← obniża ryzyko · podnosi ryzyko →", axis=alt.Axis(labels=False, ticks=False))
+    bars = alt.Chart(reasons).mark_bar(size=20, cornerRadius=4).encode(
+        x=x,
         y=alt.Y("Etykieta:N", sort=None, title=None, axis=alt.Axis(labelLimit=420)),
         # The caption below names the colors; a chart legend would add another font size and a blank band.
         color=alt.Color("Kierunek:N", legend=None,
                         scale=alt.Scale(domain=["Podnosi ryzyko", "Obniża ryzyko"], range=[ORANGE, BLUE])),
         tooltip=["Cecha:N", "Wartość:N", "Kierunek:N"],
     )
-    st.altair_chart(readable(chart.properties(height=alt.Step(28))), width="stretch")
-    st.caption("Pomarańczowe słupki podnoszą ryzyko, niebieskie je obniżają. Długość słupka to siła wpływu cechy "
-               "(wartości SHAP z modelu XGBoost).")
+    # The axis has no labels and zero is rarely in the middle, so a line marks "no effect".
+    zero = alt.Chart(pd.DataFrame({"Wpływ": [0.0]})).mark_rule(color=INK, strokeWidth=1.5).encode(x=x)
+    st.altair_chart(readable((bars + zero).properties(height=alt.Step(28))), width="stretch")
+    st.caption(f"Pomarańczowe słupki podnoszą ryzyko, niebieskie je obniżają, w porównaniu z przeciętną transakcją "
+               f"(ryzyko {fmt_pct(average_risk, 1)}).")

@@ -83,7 +83,8 @@ oszustw w danych testowych (40 na 2 788 transakcji). Przełącznik **Pokaż** ma
 - **Pomyłki modelu**: przepuszczone oszustwa i fałszywe blokady, czyli dwa rodzaje błędów każdego systemu.
 
 Pod tabelą od razu widać ryzyko, decyzję i wyjaśnienie pierwszej transakcji. Zaznacz inny wiersz, aby zobaczyć
-jego wyjaśnienie. Pomarańczowe słupki podnoszą ryzyko, niebieskie je obniżają. Kolumna **Oszustwo wg danych** to
+jego wyjaśnienie. Pomarańczowe słupki podnoszą ryzyko, niebieskie je obniżają, w porównaniu z przeciętną transakcją
+(ryzyko 0,2%). Pionowa linia oznacza brak wpływu. Kolumna **Oszustwo wg danych** to
 prawdziwa etykieta ze zbioru testowego. W banku nikt by jej nie znał, tutaj pozwala sprawdzić, czy model trafia.
 
 **Spróbuj:**
