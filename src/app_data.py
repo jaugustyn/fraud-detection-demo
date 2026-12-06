@@ -82,7 +82,7 @@ def explain(row: pd.Series) -> tuple[pd.DataFrame, float]:
 
 
 def readable(chart: alt.TopLevelMixin) -> alt.TopLevelMixin:
-    """Larger, darker chart text than the default, so it reads well on a big screen."""
+    """Larger, darker chart text than the default, so it is easier to read."""
     return (chart.configure_axis(labelFontSize=15, titleFontSize=15, labelColor=INK, titleColor=INK)
             .configure_legend(labelFontSize=15, labelColor=INK))
 

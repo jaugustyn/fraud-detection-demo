@@ -52,7 +52,7 @@ with st.container(border=True):
     )
     show_thresholds(settings)
 
-# Short notes under the numbers instead of "?" tooltips: nobody hovers them while the app is being shown.
+# Short notes under the numbers instead of "?" tooltips, so they can be read without hovering.
 tiles = [
     ("Wykryte oszustwa", fmt_pct(current.detected_share), None,
      f"{fmt_int(current.detected)} z {fmt_int(sum(current.fraud.values()))} oszustw zweryfikowanych lub zablokowanych"),
