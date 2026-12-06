@@ -1,0 +1,3 @@
+# Left out of downloaded archives (GitHub "Download ZIP", git archive), kept in the repository.
+/docs export-ignore
+/.gitattributes export-ignore
